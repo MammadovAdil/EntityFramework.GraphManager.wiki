@@ -4,7 +4,7 @@ All entity mapping configurations should be written inside mapping classes which
 
 ## HasUnique
 
-This is used to mark properties as unique. Either single porperty or combination of them can be marked as unique like:
+This is used to mark properties as unique. Either single property or combination of them can be marked as unique like:
 
 `this.HasUnique(m => m.DocNumber);`
 
@@ -12,7 +12,7 @@ or
 
 `this.HasUnique(m => new { m.DocType, m.DocNumber });`
 
-Unique proeprties are used to define state of entity. Please note that, query is generated according to unique proeprties _if only primary key(keys) has default value_. Only _primitive properties_ can be marked as unique.
+Unique properties are used to define state of entity. Please note that, query is generated according to unique properties _if only primary key(keys) has default value_. Only _primitive properties_ can be marked as unique.
 
 ## HasStateDefiner
 
@@ -65,4 +65,33 @@ Now, API will define state of `Person` or `Company` before trying to define stat
 
 ## ExtendedProperty
 
-This method is helper method to configure properties of entity _separately_. It is equivalent to `Property` method of `EntityTypeConfiguration`. Returns `ExtendedPropertyHelper` to be able to work on property.
+This method is helper method to configure properties of entity _separately_. It is equivalent to `Property` method of `EntityTypeConfiguration`. Returns `ExtendedPropertyHelper` to be able to work on property. Usage is as following:
+
+`this.ExtendedProperty(m => m.Surname);`
+
+
+***
+
+# ExtendedPropertyHelper
+
+This helper class to configure individual properties and to preserve fluent mapping.
+
+## ShouldNotBeCompared
+
+Mark property as _should not be compared_ to define if entity or property should be updated. This property _will not be checked against database_ value to detect if values has been changed. If _any_ other property has been changed this property will also be _updated to its current value_. For example, if our model has `EditDate` property, and this property is set to `DateTime.Now` in the model constructor, then even if no other property has been changed _update_ query will be sent to update `EditDate` property. As it is not intended behaviour, we can eliminate this using `ShouldNotBeCompared` like:
+
+```
+this.ExtendedProperty(m => m.EditDate)
+    .ShouldNotBeCompared();
+```
+
+Now, if nothing has changed update query will not be sent to update `EditDate`, but if any of properties altered then `EditDate` will also be updated to current value.
+
+## NotUpdatable
+
+Mark property as _not updatable_. Not updatable properties _will not be updated after inserted_. Not updatable properties _will not be checked against database_ to define if value of property has been changed. For example, it is not reasonable to update `RegistrationDate` property. Even if it has different value in our model, we should not send update query for this property. We can mark it as not updatable as following:
+
+```
+this.ExtendedProperty(m => m.RegistrationDate)
+    .NotUpdatable();
+```
