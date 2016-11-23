@@ -54,8 +54,10 @@ public class Company
 
 Here we can easily define state of `Person` and `Company`, thanks to unique properties `DocumentNumber` and `RegistrationNumber` respectively. We do not have any unique key to define state of `Party` model, but, if we define state of `Person` or `Company`, we can define state of `Party` model using its primary key (_primary key(s) of entity is set and syncronized when defining its state using this API_). Shorly, `Person` or `Company` can define state of `Party`. We can tell this to API in the mapping configuration of `Party` model, using this method like below:
 
-`this.HasStateDefiner(m => m.Person);`
-`this.HasStateDefiner(m => m.Company);`
+```
+this.HasStateDefiner(m => m.Person);
+this.HasStateDefiner(m => m.Company);
+```
 
 Now, API will define state of `Person` or `Company` before trying to define state of `Party`.
 
