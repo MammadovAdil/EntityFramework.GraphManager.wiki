@@ -18,7 +18,7 @@ Unique proeprties are used to define state of entity. Please note that, query is
 
 Mark properties _state of which has to be defined before entity itself_ in order to be able to correctly define state of entity itself. These properties are those uniqueness of which can be determined easily according to their property values. Properties from which state of entity is dependant from and which are in **one-to-one relationship** with this entity should be marked. Parents of entity or entities which are in many-to-one relationship with this entity should not be marked, they are automatically ordered. For example, imagine that you have top level `Party` model and two main models called `Person` and `Company`. `Party` model is used to relate _Adresses_ and etc.:
 
-'''
+```C#
 public class Party
 {
     public int PartyId { get; set; }
@@ -30,7 +30,9 @@ public class Party
 
     public ICollection<AddressRelation> AddressRelations { get; set; }
 }
+```
 
+```C#
 public class Person
 {
     public int PersonId { get; set; }
@@ -39,7 +41,9 @@ public class Person
     // Naviagion properties
     public Party Party { get; set; }
 }
+```
 
+```C#
 public class Company
 {
     public int CompanyId { get; set; }
@@ -48,6 +52,6 @@ public class Company
     // Naviagion properties
     public Party Party { get; set; }
 }
-'''
+```
 
 Here we can easily define state of `Person` and `Company`, thanks to 
