@@ -20,7 +20,7 @@ Mark properties _state of which has to be defined before entity itself_ in order
 public class Party
 {
     public int PartyId { get; set; }
-    public shor TypeId { get; set; }
+    public short TypeId { get; set; }
 
     // Navigation properties
     public Person Person { get; set; }
@@ -36,7 +36,7 @@ public class Person
     public int PersonId { get; set; }
     public string DocumentNumber { get; set; } // Unique property
 
-    // Naviagion properties
+    // Navigation properties
     public Party Party { get; set; }
 }
 ```
@@ -47,12 +47,12 @@ public class Company
     public int CompanyId { get; set; }
     public int RegistrationNumber { get; set; } // Unique property
 
-    // Naviagion properties
+    // Navigation properties
     public Party Party { get; set; }
 }
 ```
 
-Here we can easily define state of `Person` and `Company`, thanks to unique properties `DocumentNumber` and `RegistrationNumber` respectively. We do not have any unique key to define state of `Party` model, but, if we define state of `Person` or `Company`, we can define state of `Party` model using its primary key (_primary key(s) of entity is set and syncronized when defining its state using this API_). Shorly, `Person` or `Company` can define state of `Party`. We can tell this to API in the mapping configuration of `Party` model, using this method like below:
+Here we can easily define state of `Person` and `Company`, thanks to unique properties `DocumentNumber` and `RegistrationNumber` respectively. We do not have any unique key to define state of `Party` model, but, if we define state of `Person` or `Company`, we can define state of `Party` model using its primary key (_primary key(s) of entity is set and synchronized when defining its state using this API_). Shortly, `Person` or `Company` can define state of `Party`. We can tell this to API in the mapping configuration of `Party` model, using this method like below:
 
 ```
 this.HasStateDefiner(m => m.Person);
