@@ -24,7 +24,7 @@ Get or set state of entry.
 
 ## Property
 
-Get property of entry to manage.
+Get property of entry to manage. Returns `IEntryPropertyHelper<TProperty>`
 
 ***
 
