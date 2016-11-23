@@ -1,3 +1,5 @@
+# ExtendedEntityTypeConfiguration
+
 All entity mapping configurations should be written inside mapping classes which inherits `ExtendedEntityTypeConfiguration<TEntity>`. This class itself inherits `EntityTypeConfiguration<TEntity>` so you can write all normal **Fluent API** mappings freely. This class below handy functions for configuration:
 
 ## HasUnique
