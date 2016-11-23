@@ -1,5 +1,3 @@
-# ExtendedEntityTypeConfiguration
-
 All entity mapping configurations should be written inside mapping classes which inherits `ExtendedEntityTypeConfiguration<TEntity>`. This class itself inherits `EntityTypeConfiguration<TEntity>` so you can write all normal **Fluent API** mappings freely. This class below handy functions for configuration:
 
 ## HasUnique
@@ -54,4 +52,13 @@ public class Company
 }
 ```
 
-Here we can easily define state of `Person` and `Company`, thanks to 
+Here we can easily define state of `Person` and `Company`, thanks to unique properties `DocumentNumber` and `RegistrationNumber` respectively. We do not have any unique key to define state of `Party` model, but, if we define state of `Person` or `Company`, we can define state of `Party` model using its primary key (_primary key(s) of entity is set and syncronized when defining its state using this API_). Shorly, `Person` or `Company` can define state of `Party`. We can tell this to API in the mapping configuration of `Party` model, using this method like below:
+
+`this.HasStateDefiner(m => m.Person);`
+`this.HasStateDefiner(m => m.Company);`
+
+Now, API will define state of `Person` or `Company` before trying to define state of `Party`.
+
+## ExtendedProperty
+
+This method is helper method to configure properties of entity _separately_. It is equivalent to `Property` method of `EntityTypeConfiguration`. Returns `ExtendedPropertyHelper` to be able to work on property.
